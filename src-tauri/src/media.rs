@@ -52,6 +52,7 @@ impl Job {
     }
 }
 
+/// The one beside the exe, which the installer puts there; else the one on the PATH.
 fn ffmpeg() -> Command {
     let mut c = Command::new("ffmpeg");
     c.creation_flags(CREATE_NO_WINDOW).stdin(Stdio::null());

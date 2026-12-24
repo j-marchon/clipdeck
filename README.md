@@ -8,13 +8,11 @@ A clip manager for NVIDIA ShadowPlay on Windows. See every clip at once, flick t
 - **Share**: fits clips into 10, 20, 50 or 100 MB, or your own limit, and copies the files to the clipboard
 - **The folder is the library**: games are its subfolders, and deleted or replaced clips go to the Recycle Bin
 
-## Needs
+## Install
 
-Windows 10 or 11 and [ffmpeg](https://ffmpeg.org) on the PATH:
+Download `ClipDeck_x.y.z_x64-setup.exe` from the [latest release](https://github.com/j-marchon/clipdeck/releases/latest) and run it. It needs 64-bit Windows 10 or 11, no administrator rights, and nothing else: ffmpeg is included.
 
-```
-winget install Gyan.FFmpeg
-```
+The installer isn't signed, so Windows may say it protected your PC. Choose **More info**, then **Run anyway**.
 
 ## Build
 
@@ -27,7 +25,7 @@ npm install
 npm run release
 ```
 
-The installer lands in `src-tauri/target/release/bundle/nsis`. `npm run app` starts a development copy and `npm test` runs the tests (they use ffmpeg too).
+The installer lands in `src-tauri/target/release/bundle/nsis`. `npm run app` starts a development copy. `npm test` runs the tests, which need [ffmpeg](https://ffmpeg.org) on the PATH.
 
 ## Where data lives
 
@@ -37,3 +35,5 @@ The installer lands in `src-tauri/target/release/bundle/nsis`. `npm run app` sta
 | Pictures, icons and shared copies | `%LOCALAPPDATA%\app.clipdeck\cache` |
 
 Built with [Tauri](https://tauri.app) and React. The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License.
+
+The installer includes [FFmpeg](https://ffmpeg.org) 7.1.1 (the "essentials" build by [Gyan Doshi](https://www.gyan.dev/ffmpeg/builds/)), a separate program under the GPLv3. Its source is at [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg/tree/n7.1.1).
